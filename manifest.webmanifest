@@ -1,0 +1,17 @@
+{
+  "name": "SOMME & ALBUMS",
+  "short_name": "S&A",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0813",
+  "theme_color": "#10091d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

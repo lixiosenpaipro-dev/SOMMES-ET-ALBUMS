@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10091d">
+<meta name="description" content="SOMME & ALBUMS — jeu d'enchères musicales entre amis.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SOMME & ALBUMS</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0813;--panel:#191126;--panel2:#211633;--purple:#a855f7;--pink:#d946ef;--muted:#b9abc9;--line:#39284d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#291342 0,#10091d 48%,#09060e 100%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 16px 50px}.brand{text-align:center;padding:18px 0 24px}.brand .disc{font-size:42px;filter:drop-shadow(0 0 15px #a855f7)}h1{font-size:clamp(27px,7vw,42px);margin:4px 0;letter-spacing:1px}h1 span{color:#c084fc}.tag{color:var(--muted);font-size:13px;letter-spacing:3px}
+.card{background:linear-gradient(145deg,#211531,#140e20);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 35px #0005}
+h2{font-size:20px;margin:0 0 14px}p{color:var(--muted);line-height:1.5}.btn{border:0;border-radius:13px;padding:13px 17px;font-weight:750;font-size:15px;background:linear-gradient(100deg,#9333ea,#c026d3);color:white;cursor:pointer}.btn.secondary{background:#30213f;border:1px solid #59416e}.btn.ghost{background:transparent;border:1px solid var(--line)}.btn:disabled{opacity:.35}.wide{width:100%}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,select{width:100%;background:#0f0a17;color:white;border:1px solid #59416e;border-radius:11px;padding:12px;font-size:16px}input[type=number]{max-width:100px}.player{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.player:last-child{border:0}.money{margin-left:auto;color:#d8b4fe;font-weight:800}.album{display:grid;grid-template-columns:112px 1fr;gap:15px;align-items:center}.cover{width:112px;aspect-ratio:1;border-radius:15px;background:linear-gradient(135deg,#581c87,#c026d3 55%,#1e1b4b);display:grid;place-items:center;font-size:45px;box-shadow:0 0 25px #a855f744}.album h3{margin:0 0 5px;font-size:20px}.album small{color:var(--muted)}.bid{font-size:30px;font-weight:900;color:#e9d5ff;text-align:center;margin:16px 0}.notice{padding:12px;border-radius:12px;background:#28183a;color:#e9d5ff;margin:10px 0}.small{font-size:12px;color:var(--muted)}.stat{font-size:30px;font-weight:900;color:#d8b4fe}.collection-item{padding:9px 0;border-bottom:1px solid var(--line)}footer{text-align:center;color:#89799b;font-size:12px;margin-top:25px}
+</style>
+</head>
+<body><main>
+<header class="brand"><div class="disc">◉</div><h1>SOMME <span>&</span> ALBUMS</h1><div class="tag">LE JEU D'ENCHÈRES RAP</div></header>
+<section id="home">
+<div class="card"><h2>Bienvenue dans l'arène.</h2><p>Défie tes amis, mise intelligemment et construis la meilleure collection d'albums avec ton budget fictif.</p><button class="btn wide" id="startBtn">JOUER</button></div>
+<div class="card"><h2>Statistiques</h2><div class="row"><div><div class="stat" id="gamesStat">0</div><div class="small">PARTIES</div></div><div><div class="stat" id="winsStat">0</div><div class="small">VICTOIRES ENREGISTRÉES</div></div></div><button class="btn secondary wide" id="historyBtn" style="margin-top:15px">Voir l'historique</button></div>
+<div class="small" style="text-align:center">Sauvegarde locale sur cet appareil · Argent fictif uniquement</div>
+</section>
+<section id="setup" class="hidden">
+<div class="card"><h2>Préparer la partie</h2><label>Nombre de joueurs</label><select id="count"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><div id="names"></div><p class="small">Chaque joueur commence avec 20 €. La réserve contient 3 albums par joueur.</p><button class="btn wide" id="launch">LANCER LES ENCHÈRES</button><button class="btn ghost wide" id="backHome" style="margin-top:9px">Retour</button></div>
+</section>
+<section id="auction" class="hidden">
+<div class="card"><div class="row"><div><div class="small">ALBUM EN VENTE</div><strong id="roundLabel"></strong></div><div class="money" id="turnWallet"></div></div><div class="album" style="margin-top:18px"><div class="cover">♫</div><div><h3 id="albumTitle"></h3><small id="albumArtist"></small></div></div><div class="bid" id="currentBid">0 €</div><div class="notice" id="auctionNotice"></div><div id="bidControls" class="row"><button class="btn secondary" data-add="1">+1 €</button><button class="btn secondary" data-add="2">+2 €</button><button class="btn secondary" data-add="5">+5 €</button></div><div class="row" style="margin-top:12px"><button class="btn ghost" id="passBtn">PASSER</button><button class="btn" id="bidBtn">ENCHÉRIR</button></div></div>
+<div class="card"><h2>Joueurs</h2><div id="playersList"></div></div>
+</section>
+<section id="results" class="hidden">
+<div class="card"><h2>Fin des enchères</h2><p>Voici les collections et les budgets restants. Choisis le gagnant de la partie.</p><div id="collections"></div><label>Gagnant de la partie</label><select id="winner"></select><button class="btn wide" id="saveGame" style="margin-top:12px">ENREGISTRER LE RÉSULTAT</button></div>
+</section>
+<section id="history" class="hidden"><div class="card"><h2>Historique</h2><div id="historyList"></div><button class="btn ghost wide" id="historyBack" style="margin-top:12px">Retour</button></div></section>
+<footer>SOMME & ALBUMS · Version prototype</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const albums=[
+["Lithopédion","Damso"],["Nero Nemesis","Booba"],["Ipséité","Damso"],["Deux frères","PNL"],["Dans la légende","PNL"],["Feu","Nekfeu"],["Cyborg","Nekfeu"],["Or noir","Kaaris"],["L'École du micro d'argent","IAM"],["La fête est finie","Orelsan"],["Civilisation","Orelsan"],["Destin","Ninho"],["Comme prévu","Ninho"],["Trône","Booba"],["Les étoiles vagabondes","Nekfeu"],["JVLIVS","SCH"],["Deo Favente","SCH"],["A7","SCH"],["UMLA","Alpha Wann"],["Batterie faible","Damso"],["Agartha","Vald"],["XEU","Vald"],["M.I.L.S","Ninho"],["Le monde chico","PNL"],["O.G","Freeze Corleone"],["LMF","Freeze Corleone"],["QALF","Damso"],["Mauvais ordre","Lomepal"],["Flip","Lomepal"],["Lithopédion","Damso"],["La vie augmente","Odezenne"],["Paradigme","La Femme"],["Jusqu'ici tout va bien","Jazzy Bazz"],["NQNT","Vald"],["Feu","Nekfeu"],["Enna","PLK"]];
+let game=null,selectedAdd=1;
+function show(id){["home","setup","auction","results","history"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function stats(){let h=JSON.parse(localStorage.getItem("sa_history")||"[]");$("gamesStat").textContent=h.length;$("winsStat").textContent=h.reduce((n,g)=>n+1,0)}
+function makeNames(){let n=+$("count").value;$("names").innerHTML="";for(let i=0;i<n;i++){let l=document.createElement("label");l.textContent="Joueur "+(i+1);let inp=document.createElement("input");inp.value=["Joueur 1","Joueur 2","Joueur 3","Joueur 4","Joueur 5","Joueur 6"][i];inp.maxLength=20;inp.id="name"+i;$("names").append(l,inp)}}
+$("startBtn").onclick=()=>{show("setup");makeNames()};$("count").onchange=makeNames;$("backHome").onclick=()=>show("home");
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+$("launch").onclick=()=>{let n=+$("count").value;let players=Array.from({length:n},(_,i)=>({name:$("name"+i).value.trim()||"Joueur "+(i+1),cash:20,albums:[],active:true}));game={players,deck:shuffle(albums.slice()).slice(0,n*3),round:0,bid:0,leader:null,turn:Math.floor(Math.random()*n),passed:[],finished:false};nextAlbum();show("auction")};
+function nextAlbum(){if(game.round>=game.deck.length){finish();return}game.bid=0;game.leader=null;game.passed=[];game.turn=game.players.findIndex((p,i)=>p.cash>0);if(game.turn<0){finish();return}renderAuction()}
+function alive(){return game.players.filter((p,i)=>p.cash>0&&!game.passed.includes(i))}
+function renderAuction(){let a=game.deck[game.round];$("roundLabel").textContent=`Album ${game.round+1}/${game.deck.length}`;$("albumTitle").textContent=a[0];$("albumArtist").textContent=a[1];$("currentBid").textContent=game.bid+" €";let p=game.players[game.turn];$("turnWallet").textContent=p.name+" · "+p.cash+" €";$("auctionNotice").textContent=game.leader===null?`À ${p.name} d'ouvrir les enchères.`:`Meilleure offre : ${game.players[game.leader].name} (${game.bid} €). Au tour de ${p.name}.`;$("bidBtn").textContent=game.leader===null?"OUVRIR À "+selectedAdd+" €":"ENCHÉRIR";$("bidBtn").disabled=p.cash<Math.max(game.bid+1,game.bid+selectedAdd);$("passBtn").disabled=game.passed.includes(game.turn);$("playersList").innerHTML=game.players.map((x,i)=>`<div class="player"><span>${x.name}${i===game.turn?" ◀":""}</span><span class="small">${x.albums.length} album(s)</span><span class="money">${x.cash} €</span></div>`).join("")}
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{selectedAdd=+b.dataset.add;document.querySelectorAll("[data-add]").forEach(x=>x.classList.toggle("btn",x===b));renderAuction()});
+function advance(){let candidates=alive();if(game.leader!==null&&candidates.length===1){award();return}if(game.leader===null&&candidates.length===0){game.round++;nextAlbum();return}let tries=0;do{game.turn=(game.turn+1)%game.players.length;tries++}while((game.players[game.turn].cash<=0||game.passed.includes(game.turn)||game.turn===game.leader)&&tries<game.players.length+1);if(tries>=game.players.length+1){if(game.leader!==null)award();else{game.round++;nextAlbum()}}else renderAuction()}
+$("bidBtn").onclick=()=>{let p=game.players[game.turn];let amount=game.leader===null?selectedAdd:game.bid+selectedAdd;if(amount>p.cash)return;game.bid=amount;game.leader=game.turn;advance()};
+$("passBtn").onclick=()=>{game.passed.push(game.turn);advance()};
+function award(){let p=game.players[game.leader],a=game.deck[game.round];p.cash-=game.bid;p.albums.push({title:a[0],artist:a[1],price:game.bid});game.round++;nextAlbum()}
+function finish(){game.finished=true;$("collections").innerHTML=game.players.map((p,i)=>`<div class="collection-item"><strong>${p.name}</strong> — reste ${p.cash} €<br>${p.albums.length?p.albums.map(a=>`${a.title} — ${a.artist} (${a.price} €)`).join("<br>"):"Aucun album acheté"}</div>`).join("");$("winner").innerHTML=game.players.map((p,i)=>`<option value="${i}">${p.name}</option>`).join("");show("results")}
+$("saveGame").onclick=()=>{let h=JSON.parse(localStorage.getItem("sa_history")||"[]");h.push({date:new Date().toLocaleDateString("fr-FR"),winner:game.players[+$("winner").value].name,players:game.players.map(p=>({name:p.name,cash:p.cash,albums:p.albums}))});localStorage.setItem("sa_history",JSON.stringify(h));stats();show("home")};
+$("historyBtn").onclick=()=>{let h=JSON.parse(localStorage.getItem("sa_history")||"[]");$("historyList").innerHTML=h.length?h.slice().reverse().map(g=>`<div class="collection-item">${g.date} — <strong>${g.winner}</strong> (${g.players.length} joueurs)</div>`).join(""):"Aucune partie enregistrée.";show("history")};$("historyBack").onclick=()=>show("home");stats();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
